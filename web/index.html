@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DineEase POS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>DineEase</h1>
+            <small>C++ Backend POS & Restaurant Management</small>
+        </div>
+        <div class="auth-bar" id="auth-bar">
+            <input id="staff-name" type="text" placeholder="Staff name" value="Ali">
+            <select id="staff-role">
+                <option value="Manager">Manager</option>
+                <option value="Waiter">Waiter</option>
+                <option value="Chef">Chef</option>
+            </select>
+            <button onclick="login()">Login</button>
+        </div>
+        <div class="auth-bar hidden" id="session-bar">
+            <span id="session-label"></span>
+            <button class="secondary" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <section class="kpis" id="kpi-strip">
+        <div class="kpi"><span>Paid Revenue</span><strong id="kpi-rev">Rs. 0</strong></div>
+        <div class="kpi"><span>Orders</span><strong id="kpi-orders">0</strong></div>
+        <div class="kpi"><span>Avg Ticket</span><strong id="kpi-avg">Rs. 0</strong></div>
+        <div class="kpi"><span>Top Item</span><strong id="kpi-top">None</strong></div>
+    </section>
+
+    <nav class="tabs">
+        <button class="tab active" data-tab="pos">POS & Orders</button>
+        <button class="tab" data-tab="kitchen">Kitchen Queue</button>
+        <button class="tab" data-tab="billing">Billing & Receipts</button>
+        <button class="tab" data-tab="menu">Menu Manager</button>
+    </nav>
+
+    <main class="container">
+        <!-- POS TAB -->
+        <section class="tab-panel active" id="tab-pos">
+            <div class="two-col">
+                <div class="card">
+                    <div class="row-head">
+                        <h2>Menu</h2>
+                        <input id="menu-search" type="text" placeholder="Search item..." oninput="renderMenu()">
+                    </div>
+                    <div id="menu-grid" class="menu-grid"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Current Order Cart</h2>
+                    <div class="form-row">
+                        <label>Table # <input id="table-no" type="number" min="1" value="1"></label>
+                        <label>Type
+                            <select id="order-type">
+                                <option value="Dine-in">Dine-in</option>
+                                <option value="Takeaway">Takeaway</option>
+                            </select>
+                        </label>
+                        <label>Discount % <input id="discount-pct" type="number" min="0" max="50" value="0"></label>
+                    </div>
+                    <div id="cart-list"></div>
+                    <div class="totals" id="cart-totals"></div>
+                    <button class="primary full" onclick="submitOrder()">Send Order to Kitchen</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- KITCHEN TAB -->
+        <section class="tab-panel" id="tab-kitchen">
+            <div class="card">
+                <h2>Kitchen Queue</h2>
+                <div id="kitchen-list"></div>
+            </div>
+        </section>
+
+        <!-- BILLING TAB -->
+        <section class="tab-panel" id="tab-billing">
+            <div class="card">
+                <h2>Invoices & Receipts</h2>
+                <div id="billing-list"></div>
+            </div>
+        </section>
+
+        <!-- MENU TAB -->
+        <section class="tab-panel" id="tab-menu">
+            <div class="two-col">
+                <div class="card">
+                    <h2>Add Menu Item</h2>
+                    <div class="stack">
+                        <input id="new-name" type="text" placeholder="Item name (e.g. Chicken Tikka)">
+                        <input id="new-cat" type="text" placeholder="Category (e.g. BBQ)">
+                        <input id="new-price" type="number" min="1" placeholder="Price (PKR)">
+                        <button class="primary" onclick="addMenuItem()">Save Item</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>All Menu Items</h2>
+                    <div id="menu-manage-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal hidden" id="receipt-modal" onclick="if(event.target===this)closeReceipt()">
+        <div class="modal-box" id="receipt-content"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
